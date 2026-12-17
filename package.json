@@ -1,0 +1,16 @@
+{
+  "name": "ai-agent-week1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "day1": "node src/day1-agent-loop.js",
+    "day2": "node src/day2-task-spec.js",
+    "day3": "node src/day3-retrieval.js",
+    "day4": "node src/day4-workflow.js",
+    "day5": "node src/day5-tools.js",
+    "day6": "node src/day6-mini-agent.js",
+    "day7": "node src/day7-evaluate.js"
+  }
+}

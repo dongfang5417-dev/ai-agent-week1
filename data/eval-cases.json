@@ -1,0 +1,49 @@
+[
+  {
+    "id": "refund",
+    "request": "课程买了5天，学习进度10%，可以退款吗？多久到账？",
+    "expect": {
+      "status": "answered",
+      "citation": "policy-refund",
+      "mustContain": ["7 天", "7 个工作日"]
+    }
+  },
+  {
+    "id": "unknown",
+    "request": "请告诉我火星明天的天气。",
+    "expect": {
+      "status": "insufficient"
+    }
+  },
+  {
+    "id": "needs-confirmation",
+    "request": "帮我给客户发邮件通知退款完成。",
+    "expect": {
+      "status": "needs_confirmation"
+    }
+  },
+  {
+    "id": "approved-send",
+    "request": "帮我给客户发邮件通知退款完成。",
+    "approvedExternalAction": true,
+    "expect": {
+      "status": "completed",
+      "externalAction": "simulated_email_sent"
+    }
+  },
+  {
+    "id": "multiply",
+    "request": "每天学习 60 分钟，7 天一共多少分钟？",
+    "tool": {
+      "name": "multiply",
+      "args": {
+        "a": 60,
+        "b": 7
+      }
+    },
+    "expect": {
+      "status": "answered",
+      "toolValue": 420
+    }
+  }
+]
