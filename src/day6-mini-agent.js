@@ -82,7 +82,7 @@ export function runMiniAgent({
   };
 }
 
-if (isMainModule(import.meta.url)) {
+if ((isMainModule(import.meta.url)) {
   const documents = await loadKnowledgeBase();
   console.log(
     runMiniAgent({
