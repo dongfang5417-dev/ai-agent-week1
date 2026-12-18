@@ -63,7 +63,7 @@ export async function loadKnowledgeBase() {
   return JSON.parse(await readFile(KNOWLEDGE_URL, "utf8"));
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if (isMaiModule(import.meta.url )) {
   const documents = await loadKnowledgeBase();
   const question = "课程买了5天，学习进度10%，可以退款吗？多久到账？";
   console.log(answerWithCitations(question, documents));
