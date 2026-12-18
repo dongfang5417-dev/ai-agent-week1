@@ -1,3 +1,4 @@
+import { isMainModule } from "./utils.js";
 import { readFile } from "node:fs/promises";
 import { runMiniAgent } from "./day6-mini-agent.js";
 import { loadKnowledgeBase } from "./day3-retrieval.js";
@@ -68,7 +69,7 @@ export async function loadEvaluationCases() {
   return JSON.parse(await readFile(CASES_URL, "utf8"));
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if (isMaiModule(import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`)) {
   const [documents, cases] = await Promise.all([
     loadKnowledgeBase(),
     loadEvaluationCases()
