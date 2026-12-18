@@ -1,4 +1,4 @@
-import { requireNonEmpty } from "./utils.js";
+import { isMainModule,requireNonEmpty } from "./utils.js";
 
 const ACTION_WORDS = ["负责", "需要", "请", "完成", "提交", "发送", "确认", "准备"];
 
@@ -40,7 +40,7 @@ export function runWorkflow(input) {
   };
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if (isMainModule(import.meta.url)) {
   console.log(runWorkflow("小王负责周五前提交报价单。李雷需要在明天确认会议室。"));
   console.log(runWorkflow("今天天气晴朗，适合散步。"));
 }
