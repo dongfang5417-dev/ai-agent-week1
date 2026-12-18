@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { requireNonEmpty } from "./utils.js";
+import {isMainModule,requireNonEmpty } from "./utils.js";
 
 const KNOWLEDGE_URL = new URL("../data/knowledge-base.json", import.meta.url);
 
@@ -63,7 +63,7 @@ export async function loadKnowledgeBase() {
   return JSON.parse(await readFile(KNOWLEDGE_URL, "utf8"));
 }
 
-if (isMaiModule(import.meta.url )) {
+if (isMainModule(import.meta.url )) {
   const documents = await loadKnowledgeBase();
   const question = "课程买了5天，学习进度10%，可以退款吗？多久到账？";
   console.log(answerWithCitations(question, documents));
