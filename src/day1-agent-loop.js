@@ -1,4 +1,4 @@
-import { requireNonEmpty } from "./utils.js";
+import { isMainModule,requireNonEmpty } from "./utils.js";
 
 const SENSITIVE_ACTIONS = [
   "发送",
@@ -36,7 +36,7 @@ export function canAutoExecute(actionText) {
   };
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if (isMainmdule(import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`)) {
   console.log("智能体循环：");
   for (const step of buildAgentLoop("把会议笔记整理成行动清单")) {
     console.log(`- ${step.stage}：${step.detail}`);
