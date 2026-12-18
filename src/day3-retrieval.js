@@ -1,6 +1,5 @@
 import { isMainModule, requireNonEmpty } from "./utils.js";
 import { readFile } from "node:fs/promises";
-import { requireNonEmpty } from "./utils.js";
 
 const KNOWLEDGE_URL = new URL("../data/knowledge-base.json", import.meta.url);
 
