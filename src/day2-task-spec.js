@@ -1,4 +1,4 @@
-import { requireNonEmpty } from "./utils.js";
+import { isMainModule, requireNonEmpty } from "./utils.js";
 
 export function buildTaskPrompt({
   role = "严谨的学习助理",
@@ -50,7 +50,7 @@ export function validateStructuredOutput(output) {
   return { valid: errors.length === 0, errors };
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if( isMaiModule(import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`)) {
   const prompt = buildTaskPrompt({
     goal: "从会议笔记中提取行动项",
     source: "小王负责周五前提交报价单。李雷需要在明天确认会议室。"
