@@ -1,3 +1,4 @@
+import { isMainModule } from "./utils.js";
 function assertNumber(value, field) {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new Error(`${field} 必须是有限数字`);
@@ -104,7 +105,7 @@ export function executeWithRetry(name, args, maxAttempts = 2, runner = executeTo
   return { ...lastResult, attempts: maxAttempts };
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if (isMaiModule(import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) ){
   console.log(executeTool("multiply", { a: 60, b: 7 }));
   console.log(executeTool("calculate", { expression: "(8+2)*3" }));
   console.log(executeTool("calculate", { expression: "8/0" }));
