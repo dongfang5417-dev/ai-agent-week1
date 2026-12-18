@@ -1,4 +1,4 @@
-import { requireNonEmpty } from "./utils.js";
+import { isMaiModule,requireNonEmpty } from "./utils.js";
 import {
   answerWithCitations,
   loadKnowledgeBase
@@ -82,7 +82,7 @@ export function runMiniAgent({
   };
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`) {
+if (isMaiModule(import.meta.url === `file:///${process.argv[1]?.replaceAll("\\", "/")}`)) {
   const documents = await loadKnowledgeBase();
   console.log(
     runMiniAgent({
