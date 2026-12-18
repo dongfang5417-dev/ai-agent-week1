@@ -1,3 +1,7 @@
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { isMainModule } from "../src/utils.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -122,4 +126,22 @@ test("Day 7：固定评估集全部通过并可输出逐项结果", async () => 
   assert.equal(report.total, 5);
   assert.equal(report.passed, 5);
   assert.equal(report.passRate, 1);
+});
+test("入口判断支持中文路径", () => {
+  const scriptPath = path.join(process.cwd(), "学习测试", "day1-agent-loop.js");
+  const moduleUrl = pathToFileURL(scriptPath).href;
+
+  assert.equal(moduleUrl.includes("学习"), false);
+  assert.equal(isMainModule(moduleUrl, scriptPath), true);
+  assert.equal(isMainModule(moduleUrl, `${scriptPath}.other`), false);
+});
+
+test("Day 1 CLI 能直接运行并输出内容", () => {
+  const scriptPath = fileURLToPath(
+    new URL("../src/day1-agent-loop.js", import.meta.url)
+  );
+  const result = spawnSync(process.execPath, [scriptPath], { encoding: "utf8" });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /智能体循环/);
 });
